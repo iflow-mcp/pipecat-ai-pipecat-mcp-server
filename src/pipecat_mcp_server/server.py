@@ -17,6 +17,7 @@ Tools:
 """
 
 import sys
+import os
 
 from loguru import logger
 from mcp.server.fastmcp import FastMCP
@@ -126,7 +127,7 @@ def main():
     When the server exits, any running Pipecat agent process is cleaned up.
     """
     try:
-        mcp.run(transport="streamable-http")
+        mcp.run(transport=os.environ.get("MCP_TRANSPORT", "stdio"))
     except KeyboardInterrupt:
         logger.info("Ctrl-C detected, exiting!")
     finally:
